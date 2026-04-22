@@ -28,6 +28,21 @@ public class VehiculoCombustible: Vehiculo
 
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kilometrosPorLitro;
+        if (kilometros < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(kilometros));
+        }
+
+        double totalLitros = kilometros / kilometrosPorLitro;
+        int antiguedad = DateTime.UtcNow.Year - this.GetAnio();
+
+        if (antiguedad > 5)
+        {
+            // Se suma la penalidad: (tramos de 15 km) * litros extra
+            double tramos = Math.Floor(kilometros / 15.0);
+            totalLitros += tramos * litrosExtra;
+        }
+
+        return totalLitros;
     }
 }
